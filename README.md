@@ -1,7 +1,4 @@
-# cvvssigma
-
-**Consistency of biological-variation goals and the sigma metric in internal quality
-control planning: an analytical result and its illustration on a panel of 100 analytes.**
+# cvvssigma: source code, analyte panel composition, and derived results on the relationship between biological variation-based analytical requirements and sigma-metrics under a common allowable total error
 
 This repository contains the R code, derived tables and figures for a study that compares
 two frameworks used together when planning internal quality control in clinical
@@ -78,8 +75,10 @@ Formulas, assumptions and the full methodological rationale are in
 │   │                            robustness to input intervals, derived per-analyte table
 │   ├── 03-power.R               Monte Carlo: false rejection, ARL, shift detection
 │   ├── 04-report.R              summary tables (CSV) and figures (PNG)
-│   ├── 041-report.R             optional figure restyling for local use; NOT part of
-│   │                            run-all.R (overwrites the out/ figures and a few CSVs)
+│   ├── 041-report.R             optional Russian restyling of the figures for submission;
+│   │                            NOT part of run-all.R. Writes the same figures as PNG
+│   │                            300 dpi plus TIFF 600 dpi (LZW) used for the journal upload,
+│   │                            and overwrites the out/ figures and a few CSVs
 │   └── 05-tables-article.R      manuscript-ready tables and the key-numbers digest
 ├── data/
 │   ├── panel_analyte_ids.csv    panel composition: analyte ids, matrix, provenance
@@ -236,13 +235,14 @@ Published with the repository:
 | `out/k_sensitivity.csv` | Sensitivity of the results to the imprecision multiplier `k` |
 | `out/estimator_comparison.csv` | Naive versus stationary false-rejection estimator |
 | `out/qc_false_rejection.csv`, `out/qc_power.csv`, `out/qc_power.rds` | Full Monte Carlo results |
-| `out/fig1_bv_vs_sigma.png`, `out/fig2_ratio_to_bv.png` | Main figures (300 dpi): the analytical relationship between the two frameworks, and the distribution of the ratio across the panel |
-| `out/figS1_qc_power.png`, `out/figS2_required_imprecision.png` | Supplementary figures (300 dpi): Monte Carlo scheme performance, and required imprecision by stringency level |
+| `out/fig1_bv_vs_sigma.png`, `out/fig2_ratio_to_bv.png` | Main figures (300 dpi PNG): the analytical relationship between the two frameworks, and the distribution of the ratio across the panel |
+| `out/figS1_qc_power.png`, `out/figS2_required_imprecision.png` | Supplementary figures (300 dpi PNG): Monte Carlo scheme performance, and required imprecision by stringency level |
+| `out/*.tiff` | The same four figures at 600 dpi (LZW, RGB, white background) in the Russian restyling used for the journal submission; written by `R/041-report.R`, not tracked |
 
 Generated locally only, and therefore absent from the clone (see
 [`.gitignore`](.gitignore)): `out/bv_meta.csv`, `out/sigma_specs.csv`,
 `out/sigma_requirements.csv`, `out/table1_analytes_desirable.csv`,
-`out/worked_example.csv`, `out/article_tables.md`.
+`out/worked_example.csv`, `out/article_tables.md`, `out/*.tiff`.
 
 ### File conventions
 
