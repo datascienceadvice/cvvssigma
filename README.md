@@ -1,4 +1,6 @@
-# cvvssigma: source code, analyte panel composition, and derived results on the relationship between biological variation-based analytical requirements and sigma-metrics under a common allowable total error
+# cvvssigma
+
+**source code, analyte panel composition, and derived results on the relationship between biological variation-based analytical requirements and sigma-metrics under a common allowable total error**
 
 This repository contains the R code, derived tables and figures for a study that compares
 two frameworks used together when planning internal quality control in clinical
